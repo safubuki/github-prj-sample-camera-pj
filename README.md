@@ -36,10 +36,9 @@
 
 ---
 
-## GitHub Projects ボードの自動作成スクリプト
+## 公開 GitHub Projects ボード
 
-`gh` CLI に `project` 権限がある状態（`gh auth refresh -s project`）で、以下のスクリプトを実行すると、このリポジトリの全 Issue・PR を紐づけた GitHub Projects ボード（`Status` / `Priority` 項目・各状態の初期配置つき）を自動作成できます。
+- **[📋 SnapLite Camera 開発プロジェクト（GitHub Projects #3）](https://github.com/users/safubuki/projects/3)**
+  - `Status`（`Backlog` / `Ready` / `In progress` / `In review` / `Done`）・`Priority`（`P0 最優先`〜`P3 将来`）・`Start date` / `Target date`・`Estimate`・週次 Status Update まで設定済みです。
 
-```powershell
-.\scripts\setup-github-project.ps1
-```
+（※同様のプロジェクトを CLI から再構築したい場合は `.\scripts\setup-github-project.ps1` も参考にできます。）
