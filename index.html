@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapLite Camera（開発中）</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">📷</span>
+      <div>
+        <h1>SnapLite Camera</h1>
+        <p class="sub">軽量ブラウザカメラ（v0.2 開発中）</p>
+      </div>
+    </div>
+    <span class="status-pill" id="cameraStatus">起動準備中</span>
+  </header>
+
+  <main class="container">
+    <section class="viewport-card">
+      <div class="stage-wrap" id="stageWrap">
+        <video id="cameraVideo" autoplay playsinline muted hidden></video>
+        <canvas id="demoCanvas" width="960" height="540"></canvas>
+        <div class="grid-overlay" id="gridOverlay" hidden>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div class="countdown-badge" id="countdownBadge" hidden>3</div>
+        <div class="flash-layer" id="flashLayer"></div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn secondary" id="btnStartCam">🎥 実カメラ起動</button>
+        <button type="button" class="btn secondary" id="btnDemoMode">🎨 デモ映像</button>
+        <button type="button" class="btn primary" id="btnShutter">📸 撮影する</button>
+        <button type="button" class="btn secondary" id="btnTimer">⏱ 3秒タイマー</button>
+        <button type="button" class="btn secondary" id="btnGrid">📐 グリッド: OFF</button>
+      </div>
+      <p class="hint" id="statusHint">カメラがない PC でも「デモ映像」ですぐに撮影・保存を試せます。</p>
+    </section>
+
+    <section class="gallery-card">
+      <div class="gallery-head">
+        <h2>🖼️ 撮影した写真（<span id="photoCount">0</span> 枚）</h2>
+        <button type="button" class="btn ghost" id="btnClearGallery">🗑 すべてクリア</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <p class="empty-msg">まだ写真がありません。「📸 撮影する」を押してみましょう。</p>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" hidden></canvas>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
