@@ -1,0 +1,39 @@
+name: 課題・要望の起票（共通フォーム）
+description: バグ報告・機能要望・開発タスクを分かりやすく登録します
+body:
+  - type: dropdown
+    id: voice
+    attributes:
+      label: 誰からの声か（要望の出所）
+      description: 優先度判断の根拠になります
+      options:
+        - お客様・外部ユーザー（voice:customer）
+        - 社内メンバー・企画・サポート（voice:internal）
+        - 開発チーム改善・技術的負債（voice:dev）
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・困っていること
+      placeholder: 誰がどの場面で何に困っているかを 2〜3 行で書いてください
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完了条件（Acceptance Criteria）
+      description: 何が確認できたら Done かをチェックリストで書きます
+      value: |
+        - [ ] 期待する動作をブラウザで確認できる
+        - [ ] `npm test` が全件通過する
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 今回やらないこと（スコープ外）
+      placeholder: 別 Issue に分ける内容があれば記載してください

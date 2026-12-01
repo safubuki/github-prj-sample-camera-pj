@@ -1,0 +1,10 @@
+{
+  "name": "snaplite-camera",
+  "version": "0.2.0-dev",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Projects・Issues・Milestones 実践サンプル用の軽量 Web カメラアプリ",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
