@@ -58,6 +58,9 @@ body {
 .stage-wrap video, .stage-wrap canvas {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
+.stage-wrap .mirrored {
+  transform: scaleX(-1);
+}
 
 .grid-overlay {
   position: absolute; inset: 0; pointer-events: none;
