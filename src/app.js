@@ -1,4 +1,11 @@
-import { formatPhotoFilename, createCameraState, toggleGrid, addPhotoToGallery } from "./camera-core.js";
+import {
+  formatPhotoFilename,
+  createCameraState,
+  toggleGrid,
+  toggleMirror,
+  toggleFacingMode,
+  addPhotoToGallery
+} from "./camera-core.js";
 
 let state = createCameraState();
 let mediaStream = null;
@@ -16,6 +23,15 @@ const statusHint = document.getElementById("statusHint");
 const galleryGrid = document.getElementById("galleryGrid");
 const photoCount = document.getElementById("photoCount");
 const btnGrid = document.getElementById("btnGrid");
+const btnMirror = document.getElementById("btnMirror");
+const btnFacing = document.getElementById("btnFacing");
+
+function applyMirrorView() {
+  videoEl.classList.toggle("mirrored", state.mirrorEnabled);
+  demoCanvas.classList.toggle("mirrored", state.mirrorEnabled);
+  btnMirror.textContent = "🪞 ミラー反転: " + (state.mirrorEnabled ? "ON" : "OFF");
+  btnMirror.classList.toggle("on", state.mirrorEnabled);
+}
 
 // デモ映像の描画（カメラがない環境でもすぐ撮影体験できる）
 function startDemoLoop() {
@@ -72,12 +88,16 @@ function stopMediaStream() {
 async function startRealCamera() {
   try {
     cancelAnimationFrame(demoFrameId);
-    mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    stopMediaStream();
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: state.facingMode } },
+      audio: false
+    });
     videoEl.srcObject = mediaStream;
     videoEl.hidden = false;
     demoCanvas.hidden = true;
     state.mode = "live";
-    statusPill.textContent = "🟢 実カメラ起動中";
+    statusPill.textContent = "🟢 実カメラ起動中（" + (state.facingMode === "user" ? "前面" : "背面") + "）";
     statusHint.textContent = "実カメラのプレビューを表示しています。";
   } catch (err) {
     statusHint.textContent = "カメラへアクセスできなかったためデモ映像モードで継続します（" + err.name + "）";
@@ -100,7 +120,13 @@ function captureNow() {
   captureCanvas.width = w;
   captureCanvas.height = h;
   const ctx = captureCanvas.getContext("2d");
+  ctx.save();
+  if (state.mirrorEnabled) {
+    ctx.translate(w, 0);
+    ctx.scale(-1, 1);
+  }
   ctx.drawImage(source, 0, 0, w, h);
+  ctx.restore();
 
   triggerFlash();
   const dataUrl = captureCanvas.toDataURL("image/png");
@@ -163,10 +189,20 @@ btnGrid.addEventListener("click", () => {
   btnGrid.textContent = "📐 グリッド: " + (state.gridEnabled ? "ON" : "OFF");
   btnGrid.classList.toggle("on", state.gridEnabled);
 });
+btnMirror.addEventListener("click", () => {
+  state = toggleMirror(state);
+  applyMirrorView();
+});
+btnFacing.addEventListener("click", () => {
+  state = toggleFacingMode(state);
+  btnFacing.textContent = "🔄 カメラ切替: " + (state.facingMode === "user" ? "前面" : "背面");
+  if (state.mode === "live") startRealCamera();
+});
 document.getElementById("btnClearGallery").addEventListener("click", () => {
   state.photos = [];
   renderGallery();
 });
 
 // 初期起動は誰でもすぐ確認できるデモ映像モード
+applyMirrorView();
 startDemoLoop();
